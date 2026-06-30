@@ -1,0 +1,786 @@
+---
+---
+
+<section id="hero" class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+    <!-- 3D rotating wireframe cube -->
+    <div class="hero-3d-scene">
+      <div class="cube">
+        <div class="cube-face cube-front"></div>
+        <div class="cube-face cube-back"></div>
+        <div class="cube-face cube-left"></div>
+        <div class="cube-face cube-right"></div>
+        <div class="cube-face cube-top"></div>
+        <div class="cube-face cube-bottom"></div>
+      </div>
+    </div>
+    <!-- Second smaller cube -->
+    <div class="hero-3d-scene scene-2">
+      <div class="cube cube-sm">
+        <div class="cube-face cube-front"></div>
+        <div class="cube-face cube-back"></div>
+        <div class="cube-face cube-left"></div>
+        <div class="cube-face cube-right"></div>
+        <div class="cube-face cube-top"></div>
+        <div class="cube-face cube-bottom"></div>
+      </div>
+    </div>
+    <!-- 3D torus ring -->
+    <div class="hero-torus"></div>
+    <!-- 3D torus ring (emerald) -->
+    <div class="hero-torus hero-torus-2"></div>
+    <!-- 3D diamond shape (amber) -->
+    <div class="hero-diamond"></div>
+  </div>
+
+  <div class="container hero-layout" id="hero-content">
+    <!-- Left Column: Text Content -->
+    <div class="hero-text-col">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+
+      <h1 class="hero-title">
+        Hi, I'm a<br />
+        <span class="gradient-text">B.Tech Student</span><br />
+        <span class="hero-ampersand">&</span> Web Developer
+      </h1>
+
+      <div class="hero-typing-wrapper">
+        <p class="hero-typing">Building modern web experiences with passion & precision.</p>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary btn-3d">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          View Projects
+        </a>
+        <a href="#contact" class="btn btn-outline btn-3d">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in Touch
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Portrait -->
+    <div class="hero-portrait-col">
+      <div class="hero-portrait-wrapper">
+        <div class="portrait-glow"></div>
+        <div class="portrait-ring portrait-ring-outer"></div>
+        <div class="portrait-ring portrait-ring-inner"></div>
+        <div class="portrait-container">
+          <img
+            src="/professional_photo.jpeg"
+            alt="Rajat Singh — B.Tech Student & Web Developer"
+            class="portrait-image"
+            width="320"
+            height="320"
+            loading="eager"
+          />
+        </div>
+        <!-- Orbiting particle accents -->
+        <div class="portrait-particle portrait-particle-1"></div>
+        <div class="portrait-particle portrait-particle-2"></div>
+        <div class="portrait-particle portrait-particle-3"></div>
+      </div>
+      <div class="hero-name-block">
+        <h2 class="hero-name">Rajat Singh</h2>
+        <p class="hero-name-subtitle">B.Tech Student • Full Stack Developer</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1200px;
+  }
+
+  /* Background orbs */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+  }
+
+  .hero-orb-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-violet);
+    top: -15%;
+    right: -10%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-orb-2 {
+    width: 350px;
+    height: 350px;
+    background: var(--accent-cyan);
+    bottom: -10%;
+    left: -5%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .hero-orb-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--accent-pink);
+    top: 40%;
+    left: 50%;
+    animation: float 12s ease-in-out infinite;
+    opacity: 0.25;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+
+  /* ============ 3D WIREFRAME CUBE ============ */
+  .hero-3d-scene {
+    position: absolute;
+    top: 15%;
+    right: 12%;
+    width: 140px;
+    height: 140px;
+    perspective: 600px;
+    opacity: 0.12;
+    animation: hero3d-appear 1.2s 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-3d-scene.scene-2 {
+    top: auto;
+    right: auto;
+    bottom: 18%;
+    left: 8%;
+    width: 90px;
+    height: 90px;
+    opacity: 0.08;
+    animation-delay: 2.4s;
+  }
+
+  .cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cube-rotate 20s linear infinite;
+  }
+
+  .cube-sm {
+    animation: cube-rotate-reverse 15s linear infinite;
+  }
+
+  .cube-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.02);
+    backface-visibility: visible;
+  }
+
+  .hero-3d-scene.scene-2 .cube-face {
+    border-color: var(--accent-violet);
+    background: rgba(124, 58, 237, 0.02);
+  }
+
+  .cube-front  { transform: translateZ(70px); }
+  .cube-back   { transform: translateZ(-70px) rotateY(180deg); }
+  .cube-left   { transform: translateX(-70px) rotateY(-90deg); }
+  .cube-right  { transform: translateX(70px) rotateY(90deg); }
+  .cube-top    { transform: translateY(-70px) rotateX(90deg); }
+  .cube-bottom { transform: translateY(70px) rotateX(-90deg); }
+
+  .scene-2 .cube-front  { transform: translateZ(45px); }
+  .scene-2 .cube-back   { transform: translateZ(-45px) rotateY(180deg); }
+  .scene-2 .cube-left   { transform: translateX(-45px) rotateY(-90deg); }
+  .scene-2 .cube-right  { transform: translateX(45px) rotateY(90deg); }
+  .scene-2 .cube-top    { transform: translateY(-45px) rotateX(90deg); }
+  .scene-2 .cube-bottom { transform: translateY(45px) rotateX(-90deg); }
+
+  @keyframes cube-rotate {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg); }
+  }
+
+  @keyframes cube-rotate-reverse {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(-360deg) rotateY(-360deg) rotateZ(360deg); }
+  }
+
+  @keyframes hero3d-appear {
+    from {
+      opacity: 0;
+      transform: scale(0) rotateZ(90deg);
+    }
+    to {
+      opacity: var(--target-opacity, 0.12);
+      transform: scale(1) rotateZ(0deg);
+    }
+  }
+
+  /* ============ 3D TORUS RING ============ */
+  .hero-torus {
+    position: absolute;
+    top: 55%;
+    right: 30%;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid rgba(244, 63, 139, 0.1);
+    animation: torus-spin 15s linear infinite, hero3d-appear 1.2s 2.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-shadow: 0 0 30px rgba(244, 63, 139, 0.05),
+                inset 0 0 30px rgba(244, 63, 139, 0.05);
+    --target-opacity: 0.15;
+  }
+
+  .hero-torus-2 {
+    top: 30%;
+    right: auto;
+    left: 15%;
+    width: 90px;
+    height: 90px;
+    border-color: rgba(52, 211, 153, 0.12);
+    animation: torus-spin-reverse 18s linear infinite, hero3d-appear 1.2s 2.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-shadow: 0 0 25px rgba(52, 211, 153, 0.04),
+                inset 0 0 25px rgba(52, 211, 153, 0.04);
+    --target-opacity: 0.1;
+  }
+
+  .hero-diamond {
+    position: absolute;
+    top: 65%;
+    right: 20%;
+    width: 50px;
+    height: 50px;
+    border: 1.5px solid rgba(255, 182, 39, 0.12);
+    background: rgba(255, 182, 39, 0.02);
+    animation: diamond-spin 12s linear infinite, hero3d-appear 1.2s 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    --target-opacity: 0.1;
+  }
+
+  @keyframes torus-spin-reverse {
+    0% { transform: rotateX(60deg) rotateZ(0deg); }
+    100% { transform: rotateX(60deg) rotateZ(-360deg); }
+  }
+
+  @keyframes diamond-spin {
+    0% { transform: rotate(45deg) rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotate(45deg) rotateX(360deg) rotateY(360deg); }
+  }
+
+  @keyframes torus-spin {
+    0% { transform: rotateX(70deg) rotateZ(0deg); }
+    100% { transform: rotateX(70deg) rotateZ(360deg); }
+  }
+
+  /* ============ TWO-COLUMN HERO LAYOUT ============ */
+  .hero-layout {
+    position: relative;
+    z-index: 1;
+    padding-top: 6rem;
+    display: grid;
+    grid-template-columns: 57% 43%;
+    align-items: center;
+    gap: 2rem;
+    min-height: calc(100vh - 6rem);
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+  }
+
+  /* ============ LEFT COLUMN — TEXT ============ */
+  .hero-text-col {
+    padding-left: clamp(0.5rem, 3vw, 3rem);
+  }
+
+  /* Badge */
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.06);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: hero-fade-in-3d 1s 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Title */
+  .hero-title {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: hero-title-3d-enter 1.2s 1.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-ampersand {
+    color: var(--accent-violet);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* Typing line */
+  .hero-typing-wrapper {
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: hero-fade-in-3d 1s 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-typing {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text-secondary);
+    display: inline-block;
+    border-right: 2px solid var(--accent-cyan);
+    padding-right: 4px;
+    animation: blink-caret 1s step-end infinite;
+    line-height: 1.6;
+  }
+
+  /* Actions */
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: hero-fade-in-3d 1s 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* 3D Button hover */
+  .btn-3d {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+    transform: perspective(500px) translateZ(0);
+  }
+
+  .btn-3d:hover {
+    transform: perspective(500px) translateZ(12px) translateY(-3px);
+    box-shadow: 0 16px 48px -8px rgba(0, 229, 255, 0.3),
+                0 0 0 1px rgba(0, 229, 255, 0.1);
+  }
+
+  .btn-outline.btn-3d:hover {
+    box-shadow: 0 16px 48px -8px rgba(0, 229, 255, 0.15),
+                0 0 0 1px rgba(0, 229, 255, 0.3);
+  }
+
+  /* ============ RIGHT COLUMN — PORTRAIT ============ */
+  .hero-portrait-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: portrait-enter 1.4s 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-portrait-wrapper {
+    position: relative;
+    width: clamp(240px, 22vw, 320px);
+    height: clamp(240px, 22vw, 320px);
+    animation: portrait-float 6s ease-in-out infinite;
+  }
+
+  /* Soft ambient glow behind portrait */
+  .portrait-glow {
+    position: absolute;
+    inset: -30%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(0, 229, 255, 0.12) 0%,
+      rgba(124, 58, 237, 0.08) 40%,
+      transparent 70%
+    );
+    filter: blur(40px);
+    z-index: 0;
+    animation: glow-pulse 4s ease-in-out infinite alternate;
+  }
+
+  /* Animated gradient rings */
+  .portrait-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    z-index: 1;
+  }
+
+  .portrait-ring-outer {
+    inset: -12px;
+    background: conic-gradient(from 0deg, var(--accent-cyan), var(--accent-violet), var(--accent-pink), var(--accent-cyan)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: ring-spin 8s linear infinite;
+    opacity: 0.7;
+  }
+
+  .portrait-ring-inner {
+    inset: -6px;
+    background: conic-gradient(from 180deg, var(--accent-violet), var(--accent-cyan), var(--accent-emerald), var(--accent-violet)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: ring-spin 12s linear infinite reverse;
+    opacity: 0.4;
+    border-width: 1.5px;
+  }
+
+  /* Glass container for the image */
+  .portrait-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 2;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+      0 0 40px rgba(0, 229, 255, 0.08),
+      0 0 80px rgba(124, 58, 237, 0.06),
+      0 20px 60px -10px rgba(0, 0, 0, 0.5),
+      inset 0 0 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .portrait-container:hover {
+    transform: scale(1.05);
+    box-shadow:
+      0 0 60px rgba(0, 229, 255, 0.15),
+      0 0 100px rgba(124, 58, 237, 0.1),
+      0 24px 72px -10px rgba(0, 0, 0, 0.6),
+      inset 0 0 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .portrait-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 95% 30%;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .portrait-container:hover .portrait-image {
+    transform: scale(1.04);
+  }
+
+  /* Orbiting particles */
+  .portrait-particle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .portrait-particle-1 {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px var(--accent-cyan);
+    top: 8%;
+    right: 5%;
+    animation: orbit-particle 7s ease-in-out infinite;
+  }
+
+  .portrait-particle-2 {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-violet);
+    box-shadow: 0 0 10px var(--accent-violet);
+    bottom: 12%;
+    left: 2%;
+    animation: orbit-particle 9s ease-in-out infinite reverse;
+    animation-delay: -2s;
+  }
+
+  .portrait-particle-3 {
+    width: 5px;
+    height: 5px;
+    background: var(--accent-pink);
+    box-shadow: 0 0 8px var(--accent-pink);
+    top: 50%;
+    right: -4%;
+    animation: orbit-particle 11s ease-in-out infinite;
+    animation-delay: -4s;
+  }
+
+  /* ============ NAME BLOCK ============ */
+  .hero-name-block {
+    text-align: center;
+    margin-top: 1.8rem;
+    opacity: 0;
+    animation: hero-fade-in-3d 1s 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+  }
+
+  .hero-name-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.82rem, 1.2vw, 0.95rem);
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ PORTRAIT KEYFRAMES ============ */
+  @keyframes portrait-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  @keyframes portrait-enter {
+    from {
+      opacity: 0;
+      transform: perspective(800px) translateX(60px) translateZ(-100px) rotateY(-15deg) scale(0.85);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(800px) translateX(0) translateZ(0) rotateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes ring-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes glow-pulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.08); }
+  }
+
+  @keyframes orbit-particle {
+    0%, 100% {
+      transform: translate(0, 0);
+      opacity: 0.6;
+    }
+    25% {
+      transform: translate(8px, -12px);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(-4px, -8px);
+      opacity: 0.4;
+    }
+    75% {
+      transform: translate(-10px, 6px);
+      opacity: 0.9;
+    }
+  }
+
+  /* Scroll indicator */
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: hero-fade-in-3d 1s 2.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-scroll-indicator span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ============ 3D ENTRANCE KEYFRAMES ============ */
+  @keyframes hero-fade-in-3d {
+    from {
+      opacity: 0;
+      transform: perspective(800px) translateY(40px) translateZ(-80px) rotateX(15deg);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(800px) translateY(0) translateZ(0) rotateX(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes hero-title-3d-enter {
+    0% {
+      opacity: 0;
+      transform: perspective(1000px) translateY(60px) translateZ(-120px) rotateX(25deg) scale(0.8);
+      filter: blur(8px);
+    }
+    60% {
+      opacity: 1;
+      transform: perspective(1000px) translateY(-5px) translateZ(10px) rotateX(-2deg) scale(1.02);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(1000px) translateY(0) translateZ(0) rotateX(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ============ RESPONSIVE ============ */
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .hero-layout {
+      grid-template-columns: 55% 45%;
+      gap: 1.5rem;
+    }
+
+    .hero-portrait-wrapper {
+      width: clamp(200px, 24vw, 260px);
+      height: clamp(200px, 24vw, 260px);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .hero-layout {
+      grid-template-columns: 1fr;
+      padding-top: 7rem;
+      text-align: center;
+      gap: 2.5rem;
+    }
+
+    .hero-text-col {
+      padding-left: 0;
+      order: 2;
+    }
+
+    .hero-portrait-col {
+      order: 1;
+    }
+
+    .hero-badge {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .hero-portrait-wrapper {
+      width: clamp(200px, 50vw, 260px);
+      height: clamp(200px, 50vw, 260px);
+    }
+
+    .hero-scroll-indicator {
+      display: none;
+    }
+
+    .hero-orb-1 {
+      width: 300px;
+      height: 300px;
+    }
+
+    .hero-orb-2 {
+      width: 200px;
+      height: 200px;
+    }
+
+    .hero-3d-scene {
+      display: none;
+    }
+
+    .hero-torus,
+    .hero-torus-2,
+    .hero-diamond {
+      display: none;
+    }
+  }
+
+  /* Small mobile */
+  @media (max-width: 480px) {
+    .hero-portrait-wrapper {
+      width: 200px;
+      height: 200px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <a href="#hero" class="footer-logo">
+        <span class="logo-bracket">&lt;</span>Rajat Singh<span class="logo-bracket">/&gt;</span>
+      </a>
+      <p class="footer-copy">&copy; {year} All rights reserved.</p>
+    </div>
+
+
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: none;
+    padding: 2rem 0;
+    background: var(--bg-primary);
+    position: relative;
+  }
+
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet), var(--accent-emerald), var(--accent-amber), var(--accent-pink), var(--accent-cyan));
+    background-size: 300% 100%;
+    animation: shimmer 6s ease-in-out infinite;
+    opacity: 0.5;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  .logo-bracket {
+    color: var(--accent-cyan);
+    font-weight: 400;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+
+
+
+  @media (max-width: 640px) {
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,300 @@
+---
+const navItems = [
+  { name: 'Home', href: '#hero' },
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Education', href: '#education' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Contact', href: '#contact' },
+];
+---
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <button type="button" class="navbar-logo" id="refresh-btn" aria-label="Refresh page">
+      <span class="logo-bracket">&lt;</span>Rajat Singh<span class="logo-bracket">/&gt;</span>
+    </button>
+
+    <!-- Desktop Nav -->
+    <ul class="navbar-links">
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href} class="nav-link" data-section={item.href.slice(1)}>
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile Toggle (CSS-only with checkbox hack) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Toggle navigation" />
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+      <span class="hamburger"></span>
+    </label>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <ul class="mobile-links">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} class="mobile-link" data-section={item.href.slice(1)}>
+              {item.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Refresh page when clicking the logo
+  const refreshBtn = document.getElementById('refresh-btn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      window.location.reload();
+    });
+  }
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const toggle = document.getElementById('nav-toggle') as HTMLInputElement;
+      if (toggle) toggle.checked = false;
+    });
+  });
+
+  // Scroll-based navbar background
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (navbar) {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }
+  });
+
+  // Active section highlighting — scroll-position based for reliability
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-link');
+
+  function updateActiveSection() {
+    const scrollY = window.scrollY + 120;
+    let currentId = '';
+
+    sections.forEach((section) => {
+      const el = section as HTMLElement;
+      if (scrollY >= el.offsetTop) {
+        currentId = el.id;
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
+  updateActiveSection();
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0 var(--container-padding);
+    transition: background var(--transition-medium),
+                box-shadow var(--transition-medium),
+                backdrop-filter var(--transition-medium);
+  }
+
+  .navbar.scrolled {
+    background: rgba(7, 7, 13, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 var(--border-subtle),
+                0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .navbar-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .navbar-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .logo-bracket {
+    color: var(--accent-cyan);
+    font-weight: 400;
+  }
+
+  .navbar-logo:hover {
+    color: var(--accent-cyan);
+  }
+
+  /* Desktop Links */
+  .navbar-links {
+    display: flex;
+    list-style: none;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast),
+                background var(--transition-fast);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.06);
+  }
+
+  /* Mobile Toggle */
+  .nav-toggle-input {
+    display: none;
+  }
+
+  .nav-toggle-label {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+
+  .hamburger {
+    position: relative;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before {
+    top: -7px;
+  }
+
+  .hamburger::after {
+    top: 7px;
+  }
+
+  /* Toggle active state */
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger {
+    background: transparent;
+  }
+
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger::before {
+    transform: rotate(45deg);
+    top: 0;
+    background: var(--accent-cyan);
+  }
+
+  .nav-toggle-input:checked ~ .nav-toggle-label .hamburger::after {
+    transform: rotate(-45deg);
+    top: 0;
+    background: var(--accent-cyan);
+  }
+
+  /* Mobile Menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(7, 7, 13, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 2rem var(--container-padding);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s var(--ease-out-expo);
+    pointer-events: none;
+  }
+
+  .nav-toggle-input:checked ~ .mobile-menu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .mobile-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-link {
+    display: block;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+  }
+
+  .mobile-link:hover,
+  .mobile-link.active {
+    color: var(--accent-cyan);
+    background: rgba(0, 229, 255, 0.06);
+  }
+
+  @media (max-width: 768px) {
+    .navbar-links {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: flex;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+  }
+</style>

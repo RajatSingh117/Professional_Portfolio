@@ -1,0 +1,603 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Portfolio | B.Tech Student & Web Developer',
+  description = 'Personal portfolio of a B.Tech student passionate about web development, AI, and building modern digital experiences.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07070d" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <!-- ============ FORCE SCROLL TO TOP ON REFRESH ============ -->
+    <script is:inline>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+    </script>
+
+    <!-- ============ 3D INTRO ANIMATION OVERLAY ============ -->
+    <div class="intro-overlay" id="intro-overlay">
+      <canvas id="intro-canvas"></canvas>
+      <div class="intro-content">
+        <div class="intro-logo-wrap">
+          <div class="intro-ring intro-ring-1"></div>
+          <div class="intro-ring intro-ring-2"></div>
+          <div class="intro-ring intro-ring-3"></div>
+          <div class="intro-logo-text">
+            <span class="intro-bracket">&lt;</span>RS<span class="intro-bracket">/&gt;</span>
+          </div>
+        </div>
+        <div class="intro-tagline">
+          <span class="intro-word" style="--i:0">Rajat</span>
+          <span class="intro-word" style="--i:1">Singh</span>
+          <span class="intro-word" style="--i:2">Portfolio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FLOATING 3D SHAPES (persistent) ============ -->
+    <div class="floating-shapes" id="floating-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+      <div class="shape shape-7"></div>
+      <div class="shape shape-8"></div>
+      <div class="shape shape-9"></div>
+      <div class="shape shape-10"></div>
+    </div>
+
+    <!-- ============ AURORA GRADIENT MESH ============ -->
+    <div class="aurora-bg" aria-hidden="true"></div>
+
+    <slot />
+
+    <!-- ============ INTRO CANVAS + ANIMATION SCRIPT ============ -->
+    <script>
+      /* ---------- Intro particle canvas ---------- */
+      const canvas = document.getElementById('intro-canvas') as HTMLCanvasElement;
+      const ctx = canvas?.getContext('2d');
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      interface Particle {
+        x: number;
+        y: number;
+        z: number;
+        vx: number;
+        vy: number;
+        vz: number;
+        size: number;
+        color: string;
+        life: number;
+        maxLife: number;
+      }
+
+      const particles: Particle[] = [];
+      const PARTICLE_COUNT = 120;
+      const colors = ['#00e5ff', '#7c3aed', '#f43f8b', '#00e5ff'];
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x: Math.random() * (canvas?.width || 1920),
+          y: Math.random() * (canvas?.height || 1080),
+          z: Math.random() * 800,
+          vx: (Math.random() - 0.5) * 2,
+          vy: (Math.random() - 0.5) * 2,
+          vz: (Math.random() - 0.5) * 4,
+          size: Math.random() * 3 + 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 0,
+          maxLife: Math.random() * 200 + 100,
+        });
+      }
+
+      let introAnimFrame: number;
+      let introRunning = true;
+
+      function drawParticles() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const fov = 600;
+
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.z += p.vz;
+          p.life++;
+
+          if (p.z < 1) p.z = 800;
+          if (p.z > 800) p.z = 1;
+
+          const scale = fov / (fov + p.z);
+          const px = (p.x - cx) * scale + cx;
+          const py = (p.y - cy) * scale + cy;
+          const sz = p.size * scale;
+
+          const alpha = Math.min(1, (1 - p.z / 800) * 1.5) * Math.min(1, p.life / 30);
+
+          ctx.beginPath();
+          ctx.arc(px, py, sz, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = alpha;
+          ctx.fill();
+
+          // Draw connecting lines to nearby particles
+          particles.forEach((p2) => {
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dz = p.z - p2.z;
+            const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (dist < 150 && dist > 0) {
+              const scale2 = fov / (fov + p2.z);
+              const px2 = (p2.x - cx) * scale2 + cx;
+              const py2 = (p2.y - cy) * scale2 + cy;
+              ctx.beginPath();
+              ctx.moveTo(px, py);
+              ctx.lineTo(px2, py2);
+              ctx.strokeStyle = p.color;
+              ctx.globalAlpha = alpha * 0.15 * (1 - dist / 150);
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          });
+        });
+        ctx.globalAlpha = 1;
+
+        if (introRunning) {
+          introAnimFrame = requestAnimationFrame(drawParticles);
+        }
+      }
+
+      drawParticles();
+
+      /* ---------- Intro dismiss after animation ---------- */
+      const overlay = document.getElementById('intro-overlay');
+      const floatingShapes = document.getElementById('floating-shapes');
+
+      setTimeout(() => {
+        overlay?.classList.add('intro-exit');
+        document.body.classList.add('intro-done');
+
+        // Reveal floating shapes
+        setTimeout(() => {
+          floatingShapes?.classList.add('visible');
+        }, 300);
+
+        setTimeout(() => {
+          introRunning = false;
+          cancelAnimationFrame(introAnimFrame);
+          overlay?.remove();
+        }, 1000);
+      }, 1800);
+
+      /* ---------- Mouse-driven 3D tilt on hero ---------- */
+      const heroEl = document.querySelector('.hero-content') as HTMLElement;
+      if (heroEl) {
+        document.addEventListener('mousemove', (e) => {
+          const xPct = (e.clientX / window.innerWidth - 0.5) * 2;
+          const yPct = (e.clientY / window.innerHeight - 0.5) * 2;
+          heroEl.style.transform = `perspective(1200px) rotateY(${xPct * 2}deg) rotateX(${-yPct * 1.5}deg) translateZ(0)`;
+        });
+      }
+
+      /* ---------- Parallax floating shapes on scroll ---------- */
+      const shapes = document.querySelectorAll('.shape');
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        shapes.forEach((shape, i) => {
+          const speed = 0.02 + i * 0.015;
+          const rotate = scrollY * (0.02 + i * 0.01);
+          (shape as HTMLElement).style.transform = `translateY(${scrollY * speed}px) rotate(${rotate}deg)`;
+        });
+      }, { passive: true });
+    </script>
+
+    <!-- Scroll Reveal Observer -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+
+              // Animate progress bars inside
+              const bars = entry.target.querySelectorAll('.progress-fill');
+              bars.forEach((bar) => {
+                const target = (bar as HTMLElement).getAttribute('data-width');
+                if (target) {
+                  (bar as HTMLElement).style.width = target;
+                  bar.classList.add('animated');
+                }
+              });
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal, .reveal-stagger').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+
+    <!-- Card 3D mouse-tracking glow -->
+    <script>
+      document.querySelectorAll('.glass-card').forEach((card) => {
+        card.addEventListener('mousemove', (e: Event) => {
+          const el = card as HTMLElement;
+          const rect = el.getBoundingClientRect();
+          const mouseEvent = e as MouseEvent;
+          const x = ((mouseEvent.clientX - rect.left) / rect.width) * 100;
+          const y = ((mouseEvent.clientY - rect.top) / rect.height) * 100;
+          el.style.setProperty('--mouse-x', x + '%');
+          el.style.setProperty('--mouse-y', y + '%');
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* ============ INTRO OVERLAY ============ */
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #07070d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .intro-overlay.intro-exit {
+    opacity: 0;
+    transform: scale(1.15) rotateX(8deg);
+    filter: blur(12px);
+    pointer-events: none;
+  }
+
+  #intro-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .intro-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    perspective: 800px;
+  }
+
+  /* 3D spinning rings */
+  .intro-logo-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: intro-logo-entrance 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .intro-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+  }
+
+  .intro-ring-1 {
+    width: 140px;
+    height: 140px;
+    border-top-color: #00e5ff;
+    border-right-color: #00e5ff;
+    animation: ring-spin-1 2s linear infinite, ring-appear 0.6s 0.3s both;
+    opacity: 0;
+  }
+
+  .intro-ring-2 {
+    width: 110px;
+    height: 110px;
+    border-bottom-color: #7c3aed;
+    border-left-color: #7c3aed;
+    animation: ring-spin-2 2.5s linear infinite, ring-appear 0.6s 0.5s both;
+    opacity: 0;
+  }
+
+  .intro-ring-3 {
+    width: 80px;
+    height: 80px;
+    border-top-color: #f43f8b;
+    border-right-color: #f43f8b;
+    animation: ring-spin-3 1.5s linear infinite, ring-appear 0.6s 0.7s both;
+    opacity: 0;
+  }
+
+  .intro-logo-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Sora', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #eeeef3;
+    animation: intro-text-pop 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .intro-bracket {
+    color: #00e5ff;
+    font-weight: 400;
+  }
+
+  .intro-tagline {
+    display: flex;
+    gap: 0.6rem;
+    overflow: hidden;
+  }
+
+  .intro-word {
+    display: inline-block;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: word-slide-up 0.5s calc(0.6s + var(--i) * 0.12s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes intro-logo-entrance {
+    from {
+      opacity: 0;
+      transform: scale(0.3) rotateZ(180deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotateZ(0deg);
+    }
+  }
+
+  @keyframes ring-appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 0.8; transform: scale(1); }
+  }
+
+  @keyframes ring-spin-1 {
+    to { transform: rotateZ(360deg) rotateX(60deg); }
+  }
+
+  @keyframes ring-spin-2 {
+    to { transform: rotateZ(-360deg) rotateY(60deg); }
+  }
+
+  @keyframes ring-spin-3 {
+    to { transform: rotateZ(360deg) rotateX(-45deg) rotateY(45deg); }
+  }
+
+  @keyframes intro-text-pop {
+    from {
+      opacity: 0;
+      transform: scale(0) rotateY(90deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+    }
+  }
+
+  @keyframes word-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(100%) rotateX(-90deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+  }
+
+  /* ============ BODY STATE ============ */
+  body {
+    overflow: hidden;
+  }
+
+  body.intro-done {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  /* ============ FLOATING 3D SHAPES ============ */
+  .floating-shapes {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  .floating-shapes.visible {
+    opacity: 1;
+  }
+
+  .shape {
+    position: absolute;
+    border-radius: 4px;
+    opacity: 0.06;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+
+  .shape-1 {
+    width: 80px;
+    height: 80px;
+    top: 12%;
+    right: 8%;
+    background: linear-gradient(135deg, #00e5ff, transparent);
+    animation: shape-float-1 8s ease-in-out infinite alternate;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+
+  .shape-2 {
+    width: 60px;
+    height: 60px;
+    top: 45%;
+    left: 5%;
+    background: linear-gradient(135deg, #7c3aed, transparent);
+    animation: shape-float-2 10s ease-in-out infinite alternate;
+    border-radius: 50%;
+  }
+
+  .shape-3 {
+    width: 40px;
+    height: 40px;
+    bottom: 20%;
+    right: 15%;
+    background: linear-gradient(135deg, #f43f8b, transparent);
+    animation: shape-float-3 12s ease-in-out infinite alternate;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+
+  .shape-4 {
+    width: 50px;
+    height: 50px;
+    top: 70%;
+    left: 20%;
+    background: linear-gradient(135deg, #00e5ff, #7c3aed);
+    animation: shape-float-1 14s ease-in-out infinite alternate-reverse;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0.04;
+  }
+
+  .shape-5 {
+    width: 70px;
+    height: 70px;
+    top: 25%;
+    left: 40%;
+    background: linear-gradient(135deg, #f43f8b, #7c3aed);
+    animation: shape-float-2 9s ease-in-out infinite alternate;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    opacity: 0.04;
+  }
+
+  .shape-6 {
+    width: 35px;
+    height: 35px;
+    bottom: 35%;
+    right: 35%;
+    background: #00e5ff;
+    animation: shape-float-3 11s ease-in-out infinite alternate;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    opacity: 0.05;
+  }
+
+  @keyframes shape-float-1 {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    100% { transform: translateY(-40px) rotate(180deg) scale(1.2); }
+  }
+
+  @keyframes shape-float-2 {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    100% { transform: translateY(30px) rotate(-120deg) scale(0.8); }
+  }
+
+  @keyframes shape-float-3 {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    100% { transform: translateY(-25px) rotate(240deg) scale(1.1); }
+  }
+
+  /* --- New Shapes (colors from expanded palette) --- */
+  .shape-7 {
+    width: 55px;
+    height: 55px;
+    top: 55%;
+    right: 45%;
+    background: linear-gradient(135deg, #ffb627, transparent);
+    animation: shape-float-1 13s ease-in-out infinite alternate;
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+    opacity: 0.05;
+  }
+
+  .shape-8 {
+    width: 65px;
+    height: 65px;
+    top: 80%;
+    right: 55%;
+    background: linear-gradient(135deg, #34d399, #2dd4bf);
+    animation: shape-float-2 11s ease-in-out infinite alternate-reverse;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    opacity: 0.05;
+  }
+
+  .shape-9 {
+    width: 45px;
+    height: 45px;
+    top: 8%;
+    left: 25%;
+    background: linear-gradient(135deg, #2dd4bf, transparent);
+    animation: shape-float-3 16s ease-in-out infinite alternate;
+    border-radius: 50%;
+    opacity: 0.04;
+  }
+
+  .shape-10 {
+    width: 50px;
+    height: 50px;
+    bottom: 10%;
+    left: 45%;
+    background: linear-gradient(135deg, #fb923c, #f43f8b);
+    animation: shape-float-1 10s ease-in-out infinite alternate-reverse;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    opacity: 0.04;
+  }
+</style>

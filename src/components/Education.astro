@@ -1,0 +1,380 @@
+---
+const education = [
+  {
+    degree: 'Bachelor of Technology (B.Tech)',
+    field: 'Computer Science & Engineering (AI & ML)',
+    institution: 'United College of Engineering and Research',
+    location: 'Prayagraj, Uttar Pradesh, India',
+    period: '2022 - 2026',
+    cgpa: '7.73/10',
+    description:
+      'B.Tech graduate with a strong foundation in software development, algorithms, and emerging technologies.',
+    coursework: [
+      'Data Structures & Algorithms',
+      'Database Management Systems',
+      'Operating Systems',
+      'Computer Networks',
+      'Machine Learning',
+      'Web Technologies',
+      'Software Engineering',
+      'Computer Organisation and Architecture',
+      'Discrete Mathematics',
+      
+    ],
+  },
+
+    {
+    degree: 'Class 12th (Senior School Certificate) - CBSE',
+    field: 'Science (Non-Medical)',
+    institution: 'RRB Public School',
+    location: 'Prayagraj, Uttar Pradesh, India',
+    period: '2021 - 2022',
+    percentage: '77.66%',
+    description:
+      'Completed Senior Secondary school with strong foundation in mathematics and science subjects.',
+    coursework: [
+      'Mathematics',
+      'Physics',
+      'Chemistry',
+      'English',
+      'Hindi',
+    ],
+  },
+
+    {
+    degree: 'Class 10th (Secondary School Certificate) - CBSE',
+    field: 'General Studies',
+    institution: 'Rawat Public School',
+    location: 'Jaipur, Rajasthan, India',
+    period: '2019 - 2020',
+    percentage: '84.00%',
+    description:
+      'Completed Secondary school with strong foundation in core subjects.',
+    coursework: [
+      'Mathematics',
+      'Science',
+      'Social Studies',
+      'English',
+      'Hindi',
+      'Computer',
+    ],
+  },
+];
+
+const certifications = [
+  {
+    title: 'Introduction to Computers, Operating Systems & Security',
+    issuer: 'Microsoft-Coursera',
+    date: '27 July 2025',
+    supervision: 'Marni Baker-Stein',
+  },
+  {
+    title: 'Introduction to Cloud',
+    issuer: 'CognitiveClass-IBM',
+    date: '27 July 2025',
+    supervision: 'CognitiveClass',
+  },
+  {
+    title: 'Foundations: Data, Data, Everywhere',
+    issuer: 'Google-Coursera',
+    date: '26 July 2025',
+    supervision: 'Amanda Brophy',
+  },
+  {
+    title: 'Introduction to Deep Learning',
+    issuer: 'Infosys Springboard',
+    date: '10 June 2025',
+    supervision: 'Thirumala Arohi',
+  },
+  {
+    title: 'Web Development Course',
+    issuer: 'IIT Kanpur',
+    date: '15 September 2024',
+    supervision: 'Prof. T.V. Prabhakar',
+  },
+];
+---
+
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Education</span>
+      <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
+      <p class="section-subtitle">
+        My academic journey and certifications that have shaped my technical expertise.
+      </p>
+    </div>
+
+    <!-- Education Timeline -->
+    <div class="edu-timeline reveal">
+      {education.map((edu) => (
+        <div class="edu-card glass-card">
+          <div class="edu-header">
+            <div class="edu-info">
+              <h3 class="edu-degree">{edu.degree}</h3>
+              <p class="edu-field">{edu.field}</p>
+            </div>
+            <div class="edu-meta">
+              <div class="edu-meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>{edu.period}</span>
+              </div>
+              <div class="edu-meta-item edu-cgpa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                <span>{edu.cgpa ? `CGPA: ${edu.cgpa}` : `Percentage: ${edu.percentage}`}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="edu-details">
+            <p class="edu-institution">{edu.institution}</p>
+            <p class="edu-location">{edu.location}</p>
+          </div>
+
+          <p class="edu-description">{edu.description}</p>
+
+          <div class="edu-coursework">
+            <h4 class="coursework-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Relevant Coursework
+            </h4>
+            <div class="coursework-tags">
+              {edu.coursework.map((course) => (
+                <span class="tag">{course}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Certifications -->
+    <div class="cert-section reveal">
+      <h3 class="cert-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        Certifications
+      </h3>
+
+      <div class="cert-grid reveal-stagger">
+        {certifications.map((cert) => (
+          <div class="cert-card glass-card">
+            <div class="cert-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <h4 class="cert-title">{cert.title}</h4>
+            <p class="cert-issuer">{cert.issuer}</p>
+            <div class="cert-meta">
+              <div class="cert-meta-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>{cert.date}</span>
+              </div>
+              <div class="cert-meta-row cert-supervision">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Under supervision of: <strong>{cert.supervision}</strong></span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu-card {
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .edu-degree {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-field {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+  }
+
+  .edu-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: right;
+  }
+
+  .edu-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .edu-cgpa {
+    color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  .edu-details {
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-institution {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .edu-location {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .edu-description {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .coursework-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .coursework-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Certifications */
+  .cert-section {
+    margin-top: 3rem;
+  }
+
+  .cert-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .cert-heading svg {
+    color: var(--accent-cyan);
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .cert-card {
+    padding: 2rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .cert-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.15), rgba(0, 210, 255, 0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-cyan);
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    line-height: 1.5;
+  }
+
+  .cert-issuer {
+    font-size: 0.95rem;
+    color: var(--accent-cyan);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .cert-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .cert-meta-row svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .cert-supervision strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .edu-header {
+      flex-direction: column;
+    }
+
+    .edu-meta {
+      text-align: left;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cert-card {
+      padding: 1.5rem;
+    }
+  }
+</style>

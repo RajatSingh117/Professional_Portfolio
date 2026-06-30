@@ -1,0 +1,110 @@
+---
+const cards = [
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    title: 'What I Do',
+    text: 'I specialize in building modern web applications using cutting-edge technologies. From front-end development to back-end systems, I enjoy working on full-stack projects that deliver exceptional user experiences.',
+  },
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+    title: 'My Passion',
+    text: "I'm passionate about continuous learning and staying up-to-date with the latest technologies. I love exploring new frameworks, tools, and methodologies that can help me build better solutions.",
+  },
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+    title: 'My Goals',
+    text: 'My goal is to become a well-rounded software engineer who can tackle complex problems and build scalable solutions. I aim to work on projects that make a positive impact on people\'s lives.',
+  },
+  {
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    title: 'What Drives Me',
+    text: "I'm driven by curiosity and the desire to create something meaningful. The satisfaction of solving a difficult problem or seeing my code come to life is what keeps me motivated every day.",
+  },
+];
+---
+
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">About</span>
+      <h2 class="section-title">A bit about <span class="gradient-text">who I am</span></h2>
+    </div>
+
+    <div class="about-intro reveal">
+      <p>
+        Hello! I'm Rajat Singh a passionate B.Tech student with a deep love for technology and innovation.
+        My journey in the world of programming began during my early college years, and since
+        then, I've been constantly learning and building projects that solve real-world problems.
+      </p>
+      <p>
+        I believe in the power of technology to transform lives and create meaningful impact.
+        Whether it's building a web application, exploring machine learning models, or
+        contributing to open-source projects, I'm always excited to take on new challenges
+        and push my boundaries.
+      </p>
+    </div>
+
+    <div class="about-cards grid-2 reveal-stagger">
+      {cards.map((card) => (
+        <div class="about-card glass-card">
+          <div class="about-card-icon" set:html={card.icon} />
+          <h3 class="about-card-title">{card.title}</h3>
+          <p class="about-card-text">{card.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-intro {
+    max-width: 720px;
+    margin-bottom: 3rem;
+  }
+
+  .about-intro p {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-card {
+    padding: 1.75rem;
+  }
+
+  .about-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(0, 229, 255, 0.08);
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+  }
+
+  .about-card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .about-card-text {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* Alternating icon accent colors */
+  .about-card:nth-child(1) .about-card-icon { background: rgba(0, 229, 255, 0.08); color: var(--accent-cyan); }
+  .about-card:nth-child(2) .about-card-icon { background: rgba(124, 58, 237, 0.08); color: var(--accent-violet); }
+  .about-card:nth-child(3) .about-card-icon { background: rgba(52, 211, 153, 0.08); color: var(--accent-emerald); }
+  .about-card:nth-child(4) .about-card-icon { background: rgba(255, 182, 39, 0.08); color: var(--accent-amber); }
+</style>
